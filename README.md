@@ -9,25 +9,6 @@ scores the abuse *type*, so the merchant's response is proportionate — approve
 soft friction, or hard block. Strictly **defense-only**: it scores and routes,
 never executing an irreversible action on a customer account.
 
-## The headline result is a negative one
-
-The dataset is synthetic and **degenerate** — each class is drawn from
-near-disjoint bounded ranges. Four hand-written `if/else` rules, with zero
-training, score 0.9188 macro-F1:
-
-| | accuracy | macro-F1 |
-|---|---|---|
-| Always-predict-Legitimate strawman | 0.6954 | 0.2051 |
-| Four hand-written rules, no model at all | 0.9425 | 0.9188 |
-| LightGBM, all features | 0.9995 | **0.9988** |
-
-The sequence is the argument: a model at 0.9988 here is reverse-engineering the
-generator, not detecting abuse — evidence in
-**[`docs/LEAKAGE_FINDING.md`](docs/LEAKAGE_FINDING.md)**. Hence two tracks:
-`full` is the model, and `testbed` is a handicapped diagnostic rung that gives
-the cost-calibrated decision layer something non-degenerate to work on, never
-reported as a result ([architecture §5.2](docs/ARCHITECTURE.md)).
-
 ## Quickstart
 
 ```bash
